@@ -13,13 +13,12 @@ pip install -r requirements.txt
 pytest --html=reports/report.html --self-contained-html
 ```
 
-Set `HEADLESS=1` to run Chrome without a window. GitHub Actions runs the suite headless on every push and uploads the HTML report as an artifact.
-
-Amazon often answers datacenter IPs, like GitHub's runners, with a captcha instead of the store page. When that happens the test is reported as skipped with that reason, not as passed. The full scenario runs on a normal machine.
+CI runs the bot-wall checks in `tests/test_bot_check.py`. The live amazon.com.tr flow is manual via `RUN_LIVE_AMAZON=1` because of captcha. Set `HEADLESS=1` as well when you want that live run to use Chrome without a window.
 
 ## Structure
 
 ```
+bot_check.py            captcha and missing-search-box decision
 pages/
   base_page.py            shared waits and actions
   home_page.py            search box and home page elements
@@ -27,6 +26,7 @@ pages/
   product_page.py         product details and add to cart
   cart_page.py            checking and removing the cart item
 tests/
+  test_bot_check.py
   test_check_add_to_cart_amazon.py
 .github/workflows/tests.yml
 ```

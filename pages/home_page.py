@@ -1,6 +1,7 @@
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from bot_check import is_bot_wall
 from .base_page import BasePage
 
 class HomePage(BasePage):
@@ -15,7 +16,10 @@ class HomePage(BasePage):
 
     def is_bot_check(self):
         # Amazon, veri merkezi IP'lerine (ör. CI sunucuları) arama sayfası yerine captcha gösterebiliyor.
-        return "validateCaptcha" in self.driver.page_source or not self.is_displayed(*self.search_box, timeout=10)
+        source = self.driver.page_source or ""
+        if "validateCaptcha" in source:
+            return is_bot_wall(source, True)
+        return is_bot_wall(source, self.is_displayed(*self.search_box, timeout=10))
 
     def accept_cookies(self):
         # Çerez bandı her ziyarette çıkmayabilir; çıkmadıysa devam ediyoruz.

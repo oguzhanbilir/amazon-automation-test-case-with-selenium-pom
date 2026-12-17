@@ -7,6 +7,10 @@ from pages.search_results_page import SearchResultsPage
 from pages.product_page import ProductPage
 from pages.cart_page import CartPage
 
+@unittest.skipUnless(
+    os.getenv("RUN_LIVE_AMAZON") == "1",
+    "Live amazon.com.tr flow is manual because of captcha. Set RUN_LIVE_AMAZON=1.",
+)
 class TestCheckAddToCartAmazon(unittest.TestCase):
     def setUp(self):
         # Test başlamadan önce gerekli ayarlamaları yapıyoruz.

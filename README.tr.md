@@ -13,13 +13,12 @@ pip install -r requirements.txt
 pytest --html=reports/report.html --self-contained-html
 ```
 
-Chrome'u pencere açmadan çalıştırmak için `HEADLESS=1` verin. GitHub Actions her push'ta testleri headless çalıştırır ve HTML raporunu artifact olarak yükler.
-
-Amazon, GitHub sunucuları gibi veri merkezi IP'lerine çoğu zaman mağaza sayfası yerine captcha gösterir. Bu durumda test geçti değil, nedeni yazılarak atlandı (skipped) olarak raporlanır. Senaryonun tamamı normal bir bilgisayarda çalışır.
+CI, `tests/test_bot_check.py` içindeki bot duvarı kontrollerini çalıştırır. amazon.com.tr üzerindeki canlı akış, captcha nedeniyle `RUN_LIVE_AMAZON=1` ile elle çalıştırılır. Canlı çalıştırmada Chrome'u penceresiz açmak için ayrıca `HEADLESS=1` verin.
 
 ## Yapı
 
 ```
+bot_check.py            captcha ve eksik arama kutusu kararı
 pages/
   base_page.py            ortak beklemeler ve işlemler
   home_page.py            arama kutusu ve ana sayfa öğeleri
@@ -27,6 +26,7 @@ pages/
   product_page.py         ürün bilgisi ve sepete ekleme
   cart_page.py            sepetteki ürünü kontrol etme ve silme
 tests/
+  test_bot_check.py
   test_check_add_to_cart_amazon.py
 .github/workflows/tests.yml
 ```
